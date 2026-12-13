@@ -65,7 +65,8 @@ video.querySelector("source").addEventListener("error",failed);
   frame.title = "ClashRoom beta signup via Brevo";
   frame.loading = "lazy";
   frame.referrerPolicy = "no-referrer";
-  frame.src = url;
+  // Brevo gives this form a versioned iframe path and a separate Quick Share path.
+  frame.src = url.replace("/serve/", "/v2/serve/");
   link.before(frame);
 })();
 
