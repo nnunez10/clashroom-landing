@@ -24,7 +24,18 @@ Later October 22 flow revision uses the app's Bring the post voice, optional nat
 
 The production site at https://www.clashroom.app/ is served from the root of this repository’s gh-pages branch. These HTML/CSS/JS files are the current buildless source and deployment output. No dependency installation or framework build is required. The old main-branch React app is historical and must not be redeployed over this version unintentionally.
 
-Preserve CNAME (www.clashroom.app), the POST form action and required email field. This publication restores the existing signup contract; actual email delivery has not been tested by submitting a signup. No subscriber data is included.
+Preserve CNAME (www.clashroom.app). The October signup instructions are superseded by the Brevo setup below.
+
+## Beta signup
+
+The static page links directly to a Brevo full-page form and progressively embeds it. The site does not receive email addresses. Keep the public Quick Share URL in one place, the href on #signup-link in index.html. An absent href leaves signup unavailable. Do not deploy that state. Copy only the HTTPS sibforms.com/serve/ URL. Never include a private key, contact export or test addresses.
+
+Before release:
+
+1. In Brevo select the intended beta list, require email and enable CAPTCHA for sibforms.com. Enable double confirmation with a verified sender. Make the submission message ask visitors to check their inbox. Reserve confirmed membership for after the email link is clicked.
+2. Check the hosted URL and embedded form on a phone and desktop. Check the direct link with frames blocked. Confirm the story and recorded walkthrough still work.
+3. Submit two distinct new addresses controlled by the tester. Check that neither is on the list before confirmation. Confirm only the first and check membership. Confirm the second, then check for two distinct contacts. Submit a duplicate and confirm no additional record. Test invalid input and the CAPTCHA failure path.
+4. Publish only after these checks. Recheck the served page and one controlled signup. Retire the old automation only after verifying delivery. Preserve history and leave pending runs untouched.
 
 Founder rejected the opening film later October 22. Its player, Play action, transcript/disclosure and social-preview poster reference have been removed. The header now leads directly toward the existing Viral File. The separate recorded walkthrough remains a built-in example with a NASA reference and later receipt still; keep its dates, disclosures and original-receipt link. Old intro assets remain unreferenced for history/compatibility. No unfinished replacement concept is published. The product is in private prototype development.
 

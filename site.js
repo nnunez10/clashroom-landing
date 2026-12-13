@@ -51,14 +51,23 @@ function failed(){cover.hidden=false;playLabel.textContent="Try playing again";s
 video.addEventListener("error",failed);
 video.querySelector("source").addEventListener("error",failed);
 
-const form = document.querySelector("#signup-form");
-const formStatus = document.querySelector("#form-status");
-const preview = document.body.dataset.preview !== "false";
-document.querySelector("#signup-fields").disabled = false;
-if(!preview){document.querySelector(".review-note")?.setAttribute("hidden", "");formStatus.textContent="";}
-form.addEventListener("submit",event=>{
-  if(preview){event.preventDefault();formStatus.textContent="Preview only. Your email has not been sent or saved.";}
-});
+// The hosted form handles validation, spam protection and confirmation.
+(() => {
+  const link = document.querySelector("#signup-link");
+  if (!link) return;
+  const url = link.getAttribute("href") || "";
+  if (document.body.dataset.preview !== "false" ||
+      !/^https:\/\/(?:[a-z0-9-]+\.)*sibforms\.com\/serve\/[A-Za-z0-9_=-]+$/.test(url)) {
+    link.removeAttribute("href");
+    return;
+  }
+  const frame = document.createElement("iframe");
+  frame.title = "ClashRoom beta signup via Brevo";
+  frame.loading = "lazy";
+  frame.referrerPolicy = "no-referrer";
+  frame.src = url;
+  link.before(frame);
+})();
 
 // A deliberately started, editorial motion story. No engine, storage or requests.
 (() => {

@@ -15,8 +15,8 @@
   <meta property="og:image" content="https://www.clashroom.app/assets/clashroom-logo-lime-cyan.png">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preload" href="assets/Manrope-variable.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="style.css?v=20261022-integrated-scene">
-  <script src="site.js?v=20261022-integrated-scene" defer></script>
+  <link rel="stylesheet" href="style.css?v=20261213-waitlist">
+  <script src="site.js?v=20261213-waitlist" defer></script>
 </head>
 <body data-preview="false">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -69,7 +69,7 @@
           <div class="story-controls" hidden><button id="story-back" type="button" disabled>← Back</button><button id="story-play" type="button">Play 32-sec story</button><button id="story-next" type="button">Next →</button></div>
           <p id="story-status" class="sr-only" role="status" aria-live="polite">An illustrated example. Start when you’re ready.</p>
           <div class="story-provenance"><span>Authored scene · selected reporting · not a live app result</span><a href="https://au.rollingstone.com/music/music-news/olivia-rodrigo-expectations-ai-debunk-102380/" target="_blank" rel="noopener">Source · Oct 20, 2026 ↗</a></div>
-          <noscript><p class="story-noscript">For the full story without JavaScript, <a href="#the-file">open the source notes below</a>. Beta signup still works.</p></noscript>
+          <noscript><p class="story-noscript">For the full story without JavaScript, <a href="#the-file">open the source notes below</a>.</p></noscript>
         </div>
       </div>
     </section>
@@ -129,11 +129,12 @@
 
     <section class="signup wrap" id="waitlist" aria-labelledby="signup-title">
       <p class="eyebrow"><span class="orange-dot" aria-hidden="true"></span>BRING YOUR NEXT “WAIT, REALLY?”</p>
-      <div class="signup-heading"><h2 id="signup-title">Want help with your<br><span>next “wait, really?”</span></h2><p>Get updates as we build ClashRoom, plus news about beta testing. We’re in private development; signup isn’t instant access.</p></div>
-      <form id="signup-form" action="https://hooks.zapier.com/hooks/catch/23692566/u3lqrp4/" method="post">
-        <fieldset id="signup-fields"><legend class="sr-only">ClashRoom beta interest list</legend><label for="email">Email address</label><div class="input-row"><input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required><button class="button primary" type="submit">Get beta updates <span aria-hidden="true">↗</span></button></div></fieldset>
-        <div class="form-detail"><p>For beta invitations and ClashRoom product updates.</p><p id="form-status" role="status"></p></div><noscript><p>The email form works without JavaScript. Video controls remain available by opening the files directly.</p></noscript>
-      </form>
+      <div class="signup-heading"><h2 id="signup-title">Want help with your<br><span>next “wait, really?”</span></h2><p>Get ClashRoom beta invitations and product updates. Confirm your email to join the list. Beta access comes separately.</p></div>
+      <div class="signup-panel">
+        <!-- One public Brevo Quick Share URL supplies the direct link and the embed. -->
+        <a id="signup-link" target="_blank" rel="noopener noreferrer">Open the signup form in a new tab <span aria-hidden="true">↗</span></a>
+        <p id="signup-unavailable" role="status">Beta signup is temporarily unavailable. Please check back soon.</p>
+      </div>
     </section>
   </main>
   <footer class="wrap"><div class="footer-top"><a class="brand" href="#main">ClashRoom<span class="brand-dot">.</span></a><p>Check the claim. See the evidence.</p><a class="back-top" href="#main">Back to top ↑</a></div><div class="footer-bottom"><small>© <span id="copyright-year">2026</span> ClashRoom</small></div></footer>
