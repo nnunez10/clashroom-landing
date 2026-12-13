@@ -274,9 +274,23 @@ nav a,.watch-link{font-size:12px}.button{font-size:13px}.proof-description,.proc
 @media(max-width:360px){#story-moment{padding:16px}.claim-scene-statement{padding:12px}.claim-scene-statement .scene-quote{font-size:17px}}
 
 /* Keep a direct link for browsers that block the embedded form. */
+.signup.wrap{scroll-margin-top:24px}
 .signup-panel{max-width:650px;margin-inline:auto}
-.signup-panel iframe{display:block;width:100%;height:580px;border:0;border-radius:14px;background:#fff}
+.signup-panel iframe{display:block;width:100%;height:480px;border:0;border-radius:14px;background:#fff}
 #signup-link{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:var(--cyan);font-size:14px;text-underline-offset:4px}
 #signup-unavailable{color:var(--muted);line-height:1.6}
 #signup-link:not([href]),#signup-link[href]+#signup-unavailable,body:not([data-preview="false"]) #signup-link{display:none}
 body:not([data-preview="false"]) #signup-unavailable{display:block}
+
+/* Give Brevo the full mobile width so the form does not scroll inside the page. */
+@media(max-width:700px){
+  .signup.wrap{width:calc(100% - 20px);padding:22px 0 8px;border-left-width:1px}
+  .signup>.eyebrow{display:none}
+  .signup-heading{gap:8px;margin:0 18px 16px}
+  .signup-heading h2{font-size:clamp(26px,7vw,36px);line-height:1.12}
+  .signup-heading p{line-height:1.5;margin:0}
+  .signup-panel iframe{height:540px;border-radius:0}
+  #signup-link{margin:4px 14px 0}
+}
+@media(max-width:440px){.signup-panel iframe{height:590px}}
+@media(max-width:355px){.signup-panel iframe{height:665px}}
