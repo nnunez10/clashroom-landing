@@ -1,3 +1,15 @@
+# ClashRoom • What got cut?
+
+The production site at https://www.clashroom.app/ uses the root of gh-pages. Edit index.html, style.css and site.js directly. Preserve CNAME, .nojekyll and the Manrope license. The React app on main is historical.
+
+The 20-second introduction uses fictional chats. The Moon landing walkthrough is a separate app recording with a built-in example. The three interactive posts are authored exercises with links to the original sources. No visitor text goes to a verification service. Copying a reply is optional and sends nothing.
+
+The only signup destination is the hosted Brevo form linked from #signup-link. The form opens in a new tab. Keep confirmation enabled and check new addresses against the intended waitlist after confirming. For any test, distinguish controlled contacts from genuine interest. Never commit credentials, form submissions or contact exports.
+
+The previous page is preserved at 120f6b9c128360e265293251e38c2602c31206c0. For rollback restore index.html, site.js, style.css and README.md from that commit in a new commit without resetting history. Keep newer media available for cached pages.
+
+## Previous release notes (historical only)
+
 # Current: integrated claim scenario — October 22, 2026
 
 Founder rejected the standalone outdoor photo as irrelevant to the intended broad audience. It has been removed from the page. One indoor shared-phone photograph now lives inside the first interactive chapter together with an explicit authored claim and deliberate action into reporting. The headline states the everyday question; source context and product role stay visible. This is an illustrative marketing scenario, not a real post, customer testimonial, actual depicted conversation or live engine result. Earlier outdoor files remain unreferenced for history. Existing app-recording/signup contracts are unchanged. Story autoplay now allows 8/5.5/10.5/8 seconds per chapter (32 seconds total); manual/pause/focus/reduced-motion behavior is preserved. Timing is still subject to real reading-pace review. Provenance is in assets/claim-scene-photo-source.json. Creative/layout/comprehension acceptance remains unverified.
