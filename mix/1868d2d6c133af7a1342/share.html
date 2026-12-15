@@ -135,7 +135,7 @@ function canCheckLine(line) {
     return !/^(?:check (?:it|this) out|check out (?:this|my)|watch (?:this|my)|shared (?:from|via)|sent (?:from|via)|look at this)\b/i.test(line);
 }
 })(api);
-const notes=[{"publisher":"Ticketmaster Help","url":"https://help.ticketmaster.com/hc/en-us/articles/26584309038353-Why-do-my-tickets-have-a-moving-barcode","answer":"Wait, that Ticketmaster barcode moves. A screenshot won’t work. Can you transfer the ticket to me if the app lets you?"},{"publisher":"Coachella FAQ","url":"https://www.coachella.com/faq","answer":"Coachella lists disposables as OK. Leave the DSLR at home. Security still gets the final call."}], samples=['A screenshot of the moving Ticketmaster barcode will work.', 'Coachella banned all cameras.\nEven the disposable ones.\nLeave yours at home.', notes[0].url];
+const notes=[{"publisher":"Ticketmaster Help","url":"https://help.ticketmaster.com/hc/en-us/articles/26584309038353-Why-do-my-tickets-have-a-moving-barcode","answer":"Wait, that Ticketmaster barcode moves. A screenshot won’t work. Can you transfer the ticket to me if the app lets you?"},{"publisher":"YouTube Help","url":"https://support.google.com/youtube/answer/10059070?hl=en","answer":"YouTube counts replays too. How many of those were us? 😂"}], samples=['A screenshot of the moving Ticketmaster barcode will work.', 'my YouTube Short just hit 10K views 😭\nwait, did 10,000 different people see that?', notes[0].url];
 const box=document.querySelector('#action'),tabs=[...document.querySelectorAll('nav button')];let idx=0,envelope;
 function el(tag,text,cls='',parent=box){const node=document.createElement(tag);node.className=cls;node.textContent=text;parent.append(node);return node}
 function btn(label,fn,cls='go',parent){const b=el('button',label,cls,parent);b.onclick=fn;return b}
@@ -161,10 +161,10 @@ field.oninput=()=>go.disabled=!field.value.trim()||api.isLinkOnly(field.value);f
 }
 function check(words){
 const submission=api.resolveClaimIntake({...envelope,extractedProposition:words});if(!submission)return;
-const line=submission.propositionText;const match=line===samples[0]?0:line===samples[1].split('\n')[0]?1:-1;
-if(match<0){page('Ready to check');el('p',line,'words');el('p','The app would check these words. This preview only has answers for the ticket and camera examples.');btn('Back to the example',choose);return}
-const note=notes[match];page('Example result');el('h2',match?'Disposables are allowed.':'A screenshot won’t work.');
-el('p',match?'Coachella restricts professional cameras. Security still has the final say.':'This applies to Ticketmaster tickets with a moving barcode.');
+const line=submission.propositionText;const match=line===samples[0]?0:samples[1].split('\n').includes(line)?1:-1;
+if(match<0){page('Ready to check');el('p',line,'words');el('p','The app would check these words. This preview only has answers for the ticket and YouTube examples.');btn('Back to the example',choose);return}
+const note=notes[match];page('Example result');el('h2',match?'10K views. How many people?':'A screenshot won’t work.');
+el('p',match?'YouTube counts plays and replays of a Short. The view count alone can’t tell you how many different people watched.':'This applies to Ticketmaster tickets with a moving barcode.');
 const link=el('a',note.publisher+'  ↗');link.href=note.url;link.target='_blank';link.rel='noreferrer noopener';
 el('small','Suggested reply');const reply=note.answer+'\n'+note.url;
 el('div',note.answer,'reply');
@@ -172,5 +172,5 @@ if(typeof navigator.share==='function')btn('Share reply + source',async()=>{try{
 const b=btn('Copy reply + source',async()=>{try{await navigator.clipboard.writeText(reply);b.textContent='Copied'}catch{const area=el('textarea','');area.value=reply;area.readOnly=true;area.select();b.disabled=true;b.textContent='Select and copy below'}});
 if(typeof navigator.share==='function')b.className='secondary';btn('Start over',()=>start(idx),'sub')
 }
-tabs.forEach((b,i)=>b.onclick=()=>start(i));start(0)
+tabs.forEach((b,i)=>b.onclick=()=>start(i));start(location.hash==='#group'?1:0)
 </script></html>
