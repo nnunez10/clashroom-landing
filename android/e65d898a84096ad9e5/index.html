@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#101017">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<link rel="manifest" href="./app.webmanifest"><link rel="icon" href="./icon-192.png">
+<title>ClashRoom · Android beta</title>
+<link rel="stylesheet" href="./app.css"><script defer src="./sources.js"></script><script defer src="./app.js"></script>
+</head><body data-incoming=""><main>
+<header><img src="./icon-192.png" alt="" width="43" height="43"><b>ClashRoom</b><small>ANDROID BETA</small></header>
+<aside id="installBox" hidden>
+<strong>Get ClashRoom on your phone</strong>
+<p id="how">Preparing the app in Chrome…</p>
+<button id="install" hidden>Install ClashRoom ↓</button>
+</aside>
+<h1>Wait, is that <em>true?</em></h1>
+<p id="tip">Share text or a YouTube link here, or paste one line below.</p>
+<div id="origin" hidden><span id="host"></span><a id="open" target="_blank" rel="noopener noreferrer">Open original ↗</a></div>
+<div id="choices" hidden></div>
+<label for="words">What do you want to check?</label>
+<textarea id="words" rows="3" autocomplete="off" spellcheck="false" placeholder="Paste or type the exact words"></textarea>
+<div class="row"><button id="sample" class="plain">Try a YouTube example</button><button id="clear" class="plain" hidden>Clear</button></div>
+<button id="check" class="primary" disabled>Check this line <span>→</span></button>
+<p class="fine" id="hint">Checks nine saved source notes on this device.</p>
+<section id="result" hidden>
+<small id="tag"></small><h2 id="headline" tabindex="-1"></h2>
+<p id="answer"></p>
+<a id="source" target="_blank" rel="noopener noreferrer" hidden></a>
+<div class="row"><button id="share" hidden>Share with source</button><button id="copy" hidden>Copy reply</button></div>
+<p id="copied" role="status"></p>
+<textarea id="copyText" aria-label="Reply and source" readonly hidden></textarea>
+<p class="fine">Only tap below if you want to send the line to Google. It may appear in your search history.</p>
+<button class="search" id="search">Search Google ↗</button>
+</section>
+<details><summary>How to share from YouTube</summary>
+<p>Install this web app in Android Chrome. Open a video in YouTube, tap Share, then More if needed, and choose ClashRoom. If you only get a link, type the words you heard or use your keyboard’s microphone.</p>
+<p>To try a selection in Chrome, highlight a sentence on a public page and tap Share. If ClashRoom is missing, copy the line and paste it here.</p>
+</details>
+<details><summary>What does the beta check?</summary>
+<p>ClashRoom looks for a related topic among nine saved notes. A match is a starting point. Read the publisher’s wording before passing it on. The app can’t play videos, read their transcripts or give a live verdict.</p>
+<p>Try YouTube Shorts views, Instagram location tags, Ticketmaster barcodes, the Great Wall, the Statue of Liberty, the brain, Saturn, Tetris or the sound in Billie Eilish’s “bad guy.”</p></details>
+<details><summary>What happens to my text?</summary>
+<p>Use public examples. The installed app is designed to receive shares in your browser and has no saved history of checks. It caches the app for offline use. Tap Clear when you’re done.</p><p>A search sends the edited line to Google. Opening a source visits its website. Copy and Share use the reply and source shown here.</p></details>
+<footer><a href="mailto:hello@clashroom.app?subject=Android%20share%20test">Send feedback ↗</a><span id="state" role="status">Starting…</span></footer>
+</main></body></html>
