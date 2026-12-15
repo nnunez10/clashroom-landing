@@ -1,0 +1,176 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer"><link rel="icon" href="/assets/clashroom-logo-lime-cyan.png"><title>ClashRoom / From the chat</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101017;color:#faf9f5;font:16px/1.4 system-ui,sans-serif;--lime:#d0ff33;--muted:#b8c0d0}main{max-width:980px;margin:auto;padding:26px 22px}
+header,.row,nav,.brand{display:flex;align-items:center;gap:12px}header{justify-content:space-between;margin-bottom:44px}.brand{font-size:22px;font-weight:900;letter-spacing:-1px;gap:7px}.brand img{width:41px}small,.tag{font-size:11px;letter-spacing:1.3px;text-transform:uppercase;color:var(--muted);font-weight:800}.tag{color:var(--lime)}
+section{display:grid;grid-template-columns:1fr 1fr;gap:7%;align-items:center}h1,h2,p{margin:0}h1{font-size:clamp(50px,7.8vw,86px);letter-spacing:-.069em;line-height:.96;font-weight:900}em{color:var(--lime);font-style:normal}p{margin:18px 0;color:var(--muted);line-height:1.5}h2{font-size:29px;letter-spacing:-1px;line-height:1.12}button,textarea{font:inherit;border:none;border-radius:18px;padding:13px 18px;color:inherit;background:#2c2c3b}button{font-weight:750;cursor:pointer;min-height:47px}button:hover{filter:brightness(1.13)}button:active{transform:scale(.98)}:focus-visible{outline:3px solid #22d3ee;outline-offset:2px}button:disabled{opacity:.45;cursor:default}nav{flex-wrap:wrap;gap:5px}nav button{font-size:14px;padding:11px 14px;border-radius:25px;background:#1c1c27}nav [aria-pressed=true]{background:#faf9f5;color:#101017}
+article{border:1px solid #383846;border-radius:32px;background:#1c1c27;padding:24px;box-shadow:0 22px 64px #0004;min-width:0}#action{display:grid;gap:13px;overflow-wrap:anywhere}#action p{margin:0}#action .words{font-size:22px;font-weight:700;letter-spacing:-.6px;color:#faf9f5;white-space:pre-wrap}#action .bubble{font-size:21px;background:#343446;border-radius:22px 22px 22px 4px;padding:16px 18px;margin:8px 0 14px;font-weight:560}
+.row{flex-wrap:wrap;gap:7px}.go{background:var(--lime);color:#14141c;border-radius:28px}.sub{padding:8px;background:transparent;color:var(--lime)}.pick{text-align:left;font-weight:550;display:flex;align-items:center;justify-content:space-between;gap:12px}.pick:after{content:'Edit';color:var(--lime);font-weight:700}
+textarea{resize:vertical;width:100%;min-height:100px}a{color:#7fe9ff;text-underline-offset:4px}.foot{font-size:13px;color:var(--muted);margin:24px 0 0}.reply{color:#14141c;background:#d8f1f2;white-space:pre-wrap;user-select:all;border-radius:18px 18px 4px 18px;padding:16px;font-weight:600}
+@media(max-width:730px){main{max-width:510px;padding:16px}section{display:block}article{margin-top:22px;padding:20px}header{margin-bottom:25px}h1{font-size:clamp(39px,10.7vw,54px)}h1 br{display:none}p{margin:12px 0 16px;font-size:15px}nav{gap:5px}nav button{padding:9px 11px;font-size:13px}small{font-size:10px}.brand{font-size:19px}}
+</style>
+<main><header><div class="brand"><img src="/assets/clashroom-logo-lime-cyan.png" alt="">ClashRoom</div><a style="color:#d0ff33;font-size:15px;font-weight:700;padding:12px 0;text-decoration:none" href="./">← Back to Mix</a></header><section>
+<div><h1>Wait, <br>is that <em>true?</em></h1><p>Try a sample message. Pick a line and bring the source back to the chat.</p>
+<nav aria-label="Try a share"><button>One line</button><button>Group chat</button><button>Link only</button></nav></div>
+<article><div id="action" aria-live="polite"></div><p class="foot">Mix beta · Two sample answers. No live checks. Your edits stay on this page.</p><p class="foot"><a href="mailto:hello@clashroom.app?subject=ClashRoom%20group%20chat%20feedback">Send feedback ↗</a></p></article>
+</section></main>
+<script>
+const api={};(function(exports){"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.mapShareIntentToEnvelope = mapShareIntentToEnvelope;
+exports.decideShareConsumption = decideShareConsumption;
+function mapShareIntentToEnvelope(shareIntent, capturedAt) {
+    const rawUrl = shareIntent.webUrl ?? "";
+    const rawText = shareIntent.text ?? "";
+    const hasUrl = rawUrl.trim().length > 0;
+    const hasText = rawText.trim().length > 0;
+    if (hasUrl) {
+        return {
+            sourceContext: {
+                invocation: "share_sheet",
+                material: {
+                    kind: "url",
+                    url: rawUrl,
+                    sharedText: hasText ? rawText : undefined,
+                },
+                capturedAt,
+            },
+            extractedProposition: null,
+        };
+    }
+    if (hasText) {
+        return {
+            sourceContext: {
+                invocation: "share_sheet",
+                material: {
+                    kind: "text",
+                    text: rawText,
+                },
+                capturedAt,
+            },
+            extractedProposition: null,
+        };
+    }
+    return null;
+}
+function decideShareConsumption(input) {
+    const { hasShareIntent, consumptionInProgress } = input;
+    if (hasShareIntent && !consumptionInProgress)
+        return "capture";
+    if (!hasShareIntent && consumptionInProgress)
+        return "release";
+    return "skip";
+}
+
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.resolveClaimIntake = resolveClaimIntake;
+exports.resolveSimulatedExternalIntake = resolveSimulatedExternalIntake;
+function resolveClaimIntake(envelope) {
+    const { extractedProposition, sourceContext } = envelope;
+    if (extractedProposition === null)
+        return null;
+    if (extractedProposition.trim().length === 0)
+        return null;
+    return {
+        propositionText: extractedProposition,
+        sourceContext,
+    };
+}
+function resolveSimulatedExternalIntake(input) {
+    if (input.kind === "link" && input.url.trim().length === 0)
+        return null;
+    if (input.kind === "screenshot" && input.uri.trim().length === 0)
+        return null;
+    const material = input.kind === "link"
+        ? { kind: "url", url: input.url }
+        : { kind: "image", uri: input.uri };
+    return resolveClaimIntake({
+        sourceContext: {
+            invocation: "in_app",
+            material,
+            capturedAt: input.capturedAt,
+        },
+        extractedProposition: input.proposition,
+    });
+}
+
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.sharedCaption = sharedCaption;
+exports.isLinkOnly = isLinkOnly;
+exports.sharedLines = sharedLines;
+exports.canCheckLine = canCheckLine;
+function sharedCaption(text, url) {
+    const lines = (text ?? "").split(/\r\n?|\n/);
+    while (lines.length && !lines[lines.length - 1].trim())
+        lines.pop();
+    if (lines.length && lines[lines.length - 1].trim() === url.trim())
+        lines.pop();
+    return lines.join("\n");
+}
+function isLinkOnly(text) {
+    return /^(?:(?:[a-z][\w+.-]*:\/\/|mailto:|tel:|www\.)\S+|[^\s/]+\.[a-z]{2,}(?:[/?#]\S*)?)$/i.test(text.trim());
+}
+function sharedLines(context) {
+    if (context?.invocation !== "share_sheet")
+        return [];
+    const { material } = context;
+    if (material.kind !== "text" && material.kind !== "url")
+        return [];
+    let text = material.kind === "text" ? material.text : sharedCaption(material.sharedText, material.url);
+    text = text.trim();
+    if (material.kind === "url") {
+        const url = material.url.trim();
+        if (url && text.endsWith(url) && /\s/.test(text.charAt(text.length - url.length - 1))) {
+            text = text.slice(0, -url.length).trimEnd();
+        }
+    }
+    return text.split(/\r\n?|\n/).map(line => line.trim()).filter(Boolean);
+}
+function canCheckLine(line) {
+    if (line.length > 280 || !/\p{L}/u.test(line) || isLinkOnly(line))
+        return false;
+    if (/(?:https?:\/\/|www\.|\S@\S|(?:^|\s)@\S|\d[\d ().-]{7,}\d)/i.test(line))
+        return false;
+    return !/^(?:check (?:it|this) out|check out (?:this|my)|watch (?:this|my)|shared (?:from|via)|sent (?:from|via)|look at this)\b/i.test(line);
+}
+})(api);
+const notes=[{"publisher":"Ticketmaster Help","url":"https://help.ticketmaster.com/hc/en-us/articles/26584309038353-Why-do-my-tickets-have-a-moving-barcode","answer":"Wait, that Ticketmaster barcode moves. A screenshot won’t work. Can you transfer the ticket to me if the app lets you?"},{"publisher":"Coachella FAQ","url":"https://www.coachella.com/faq","answer":"Coachella lists disposables as OK. Leave the DSLR at home. Security still gets the final call."}], samples=['A screenshot of the moving Ticketmaster barcode will work.', 'Coachella banned all cameras.\nEven the disposable ones.\nLeave yours at home.', notes[0].url];
+const box=document.querySelector('#action'),tabs=[...document.querySelectorAll('nav button')];let idx=0,envelope;
+function el(tag,text,cls='',parent=box){const node=document.createElement(tag);node.className=cls;node.textContent=text;parent.append(node);return node}
+function btn(label,fn,cls='go',parent){const b=el('button',label,cls,parent);b.onclick=fn;return b}
+function page(label){box.replaceChildren();el('div',label,'tag')}
+function start(n){
+idx=n;tabs.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===n)));
+page(n===2?'Browser link':'Group chat');el('p',samples[n],'words bubble');
+btn('Share to ClashRoom  ↗',()=>{envelope=api.mapShareIntentToEnvelope({text:samples[n],webUrl:n===2?samples[n]:null},1);choose()})
+}
+function choose(){
+page('Shared with ClashRoom');const lines=api.sharedLines(envelope.sourceContext);
+if(!lines.length){el('small',new URL(samples[idx]).hostname);return edit('')}
+if(lines.length===1 && api.canCheckLine(lines[0])){
+el('p',lines[0],'words');const actions=el('div','','row');btn('Check this line',()=>check(lines[0]),'go',actions);btn('Edit first',()=>edit(lines[0]),'sub',actions)
+}else{el('h2','Pick a line to edit');lines.forEach(s=>btn(s,()=>edit(s),'pick'))}
+}
+function edit(words){
+if(idx!==2)page('Edit before checking');el('h2',idx===2?'What did the post say?':'Which words matter?');
+const field=el('textarea','');field.value=words;field.placeholder='Paste or type a line';field.setAttribute('aria-label','Words to check');field.spellcheck=false;
+if(idx===2)btn('Use ticket example',()=>{field.value=samples[0];field.oninput()},'sub');
+const actions=el('div','','row'),go=btn('Check',()=>check(field.value),'go',actions);btn('Back',()=>idx===2?start(idx):choose(),'sub',actions);
+field.oninput=()=>go.disabled=!field.value.trim()||api.isLinkOnly(field.value);field.oninput();field.focus()
+}
+function check(words){
+const submission=api.resolveClaimIntake({...envelope,extractedProposition:words});if(!submission)return;
+const line=submission.propositionText;const match=line===samples[0]?0:line===samples[1].split('\n')[0]?1:-1;
+if(match<0){page('Ready to check');el('p',line,'words');el('p','The app would check these words. This preview only has answers for the ticket and camera examples.');btn('Back to the example',choose);return}
+const note=notes[match];page('Example result');el('h2',match?'Disposables are allowed.':'A screenshot won’t work.');
+el('p',match?'Coachella restricts professional cameras. Security still has the final say.':'This applies to Ticketmaster tickets with a moving barcode.');
+const link=el('a',note.publisher+'  ↗');link.href=note.url;link.target='_blank';link.rel='noreferrer noopener';
+el('small','Suggested reply');const reply=note.answer+'\n'+note.url;
+el('div',note.answer,'reply');
+if(typeof navigator.share==='function')btn('Share reply + source',async()=>{try{await navigator.share({text:note.answer,url:note.url})}catch(e){if(e.name!=='AbortError')el('p','Use Copy reply + source to share this manually.')}});
+const b=btn('Copy reply + source',async()=>{try{await navigator.clipboard.writeText(reply);b.textContent='Copied'}catch{const area=el('textarea','');area.value=reply;area.readOnly=true;area.select();b.disabled=true;b.textContent='Select and copy below'}});
+if(typeof navigator.share==='function')b.className='secondary';btn('Start over',()=>start(idx),'sub')
+}
+tabs.forEach((b,i)=>b.onclick=()=>start(i));start(0)
+</script></html>
